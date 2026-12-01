@@ -1,73 +1,78 @@
-# Welcome to your Lovable project
+# Kampala Property Boost
 
-## Project info
+The official marketing website for **Astute Property Managers** — a conversion-focused site targeting landlords in Kampala, Uganda.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Overview
 
-## How can I edit this code?
+A single-page-application marketing site designed to generate property-management leads through:
 
-There are several ways of editing your application.
+- **Lead capture forms** (React Hook Form + Zod validation) that redirect to a thank-you page
+- **WhatsApp and phone integration** for direct enquiries
+- **Lead magnets** — free property audit and downloadable landlord kit
+- **SEO** via per-page meta tags (`react-helmet-async`)
 
-**Use Lovable**
+## Pages
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+| Route | Purpose |
+|---|---|
+| `/` | Homepage |
+| `/services` | Property management services |
+| `/packages` | Pricing packages |
+| `/areas` | Kampala service areas |
+| `/results` | Results and case studies |
+| `/audit` | Free audit lead magnet |
+| `/kit` | Downloadable landlord kit |
+| `/about` | Company information |
+| `/contact` | Contact page |
+| `/thank-you` | Post-submission confirmation |
 
-Changes made via Lovable will be committed automatically to this repo.
+## Tech Stack
 
-**Use your preferred IDE**
+- **Vite 5** + **React 18** + **TypeScript** (SWC)
+- **Tailwind CSS** + **shadcn/ui** (Radix UI primitives)
+- **React Router 6** — client-side routing
+- **React Hook Form** + **Zod** — forms and validation
+- **Recharts**, **Framer Motion**, **Lucide** — data display and animation
+- **Vitest** + **Testing Library** — unit tests
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Getting Started
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Requires Node.js 18+ and npm.
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+# Clone the repository
+git clone https://github.com/protum/kampala-property-boost.git
+cd kampala-property-boost
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# Install dependencies
+npm install
 
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Start the development server
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+## Scripts
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+| Command | Description |
+|---|---|
+| `npm run dev` | Start dev server with hot reload |
+| `npm run build` | Production build |
+| `npm run preview` | Preview the production build |
+| `npm run lint` | Run ESLint |
+| `npm test` | Run tests (Vitest) |
+| `npm run test:watch` | Run tests in watch mode |
 
-**Use GitHub Codespaces**
+## Deployment
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+The site is a static frontend and can be deployed to any static host (Lovable, Vercel, Netlify, GitHub Pages). There is no backend — leads are handed off via WhatsApp/phone.
 
-## What technologies are used for this project?
+## Project Structure
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+```
+src/
+├── components/     # Header, Footer, LeadForm, CTABlock, WhatsAppButton, ui/
+├── pages/          # One file per route (see table above)
+├── hooks/          # Shared React hooks
+├── lib/            # Utilities
+└── test/           # Test setup
+```
